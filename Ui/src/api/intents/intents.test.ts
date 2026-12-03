@@ -1,6 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { HttpClient } from '../core/HttpClient'
 import { RegisterIntent } from './auth'
+import {
+  AcceptHandoverIntent,
+  AcceptInviteIntent,
+  AddEntryNoteIntent,
+  ArchiveCampaignIntent,
+  AttachCharacterIntent,
+  CreateInviteIntent,
+  CreateStoryEntryIntent,
+  DeleteCurrentUserIntent,
+  DetachCharacterIntent,
+  GetCampaignIntent,
+  LeaveCampaignIntent,
+  ListCampaignsIntent,
+  ListCharacterCampaignsIntent,
+  PreviewInviteIntent,
+  ProposeHandoverIntent,
+  RemoveCampaignMemberIntent,
+  RevokeInviteIntent,
+  UpdateStoryEntryIntent,
+} from './campaigns'
 import { CreateCardsPdfIntent } from './cards'
 import { CreateCharacterIntent, GetCharacterPortraitIntent, ListCharactersIntent } from './characters'
 import { GetChoiceOptionsIntent, RemoveSelectionIntent, SelectOptionsIntent } from './choices'
@@ -78,6 +98,24 @@ describe('intents', () => {
       '/api/characters/c1/prepared-spells/wizard',
       false,
     ],
+    [new ListCampaignsIntent(), 'GET', '/api/campaigns', false],
+    [new GetCampaignIntent('c1'), 'GET', '/api/campaigns/c1', false],
+    [new ArchiveCampaignIntent('c1'), 'POST', '/api/campaigns/c1/archive', false],
+    [new CreateStoryEntryIntent('c1', { title: 'Day one' }), 'POST', '/api/campaigns/c1/entries', false],
+    [new UpdateStoryEntryIntent('c1', 'e1', { dmOnly: true }), 'PATCH', '/api/campaigns/c1/entries/e1', false],
+    [new AddEntryNoteIntent('c1', 'e1', { text: 'hi' }), 'POST', '/api/campaigns/c1/entries/e1/notes', false],
+    [new CreateInviteIntent('c1', { days: 7 }), 'POST', '/api/campaigns/c1/invites', false],
+    [new RevokeInviteIntent('c1', 'i1'), 'DELETE', '/api/campaigns/c1/invites/i1', false],
+    [new PreviewInviteIntent('a/b+c'), 'GET', '/api/invites/a%2Fb%2Bc', false],
+    [new AcceptInviteIntent('tok', { characterId: 'ch1' }), 'POST', '/api/invites/tok/accept', false],
+    [new LeaveCampaignIntent('c1'), 'DELETE', '/api/campaigns/c1/members/me', false],
+    [new RemoveCampaignMemberIntent('c1', 'u1'), 'DELETE', '/api/campaigns/c1/members/u1', false],
+    [new AttachCharacterIntent('c1', 'ch1'), 'POST', '/api/campaigns/c1/characters/ch1', false],
+    [new DetachCharacterIntent('c1', 'ch1'), 'DELETE', '/api/campaigns/c1/characters/ch1', false],
+    [new ProposeHandoverIntent('c1', { toUserId: 'u1' }), 'POST', '/api/campaigns/c1/handover', false],
+    [new AcceptHandoverIntent('c1'), 'POST', '/api/campaigns/c1/handover/accept', false],
+    [new ListCharacterCampaignsIntent('ch1'), 'GET', '/api/characters/ch1/campaigns', false],
+    [new DeleteCurrentUserIntent(), 'DELETE', '/api/users/me', false],
   ] as const)('%o', (intent, method, url, anonymous) => {
     expect(intent.method).toBe(method)
     expect(http.url(intent)).toBe(url)

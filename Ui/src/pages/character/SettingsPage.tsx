@@ -1,14 +1,18 @@
 import {
+  Badge,
   Button,
   Card,
   Flex,
   Heading,
   HStack,
+  Link,
   Stack,
   Text,
 } from '@chakra-ui/react'
 import { type ChangeEvent, useRef, useState } from 'react'
+import { Link as RouterLink } from 'react-router'
 import {
+  ListCharacterCampaignsIntent,
   RemovePortraitIntent,
   SetPortraitIntent,
   UpdateCharacterIntent,
@@ -21,6 +25,8 @@ import { Icon } from '@/components/Icon'
 import { deleteIcon, portraitIcon } from '@/components/icons'
 import { toaster } from '@/components/ui/toaster'
 import { useApiAction } from '@/hooks/useApiAction'
+import { useIntentQuery } from '@/hooks/useIntentQuery'
+import { campaignRoute, statusLabel, statusPalette } from '@/pages/campaigns/campaigns'
 import { portraitData } from './portrait'
 import { useCharacter } from './useCharacter'
 
@@ -34,6 +40,7 @@ export const SettingsPage = () => {
       <Heading size='lg'>Name & Story</Heading>
       <PortraitCard />
       <DetailsCard />
+      <CampaignsCard />
       <ApiHint>
         <code>PUT /api/characters/{'{id}'}/portrait</code> with <code>{'{ data }'}</code> (base64 JPEG, PNG or WebP,
         at most 2 MB; scaled to 512 px here first), <code>DELETE /api/characters/{'{id}'}/portrait</code>, the picture
@@ -200,6 +207,41 @@ const DetailsCard = () => {
             Save
           </Button>
         </HStack>
+      </Card.Body>
+    </Card.Root>
+  )
+}
+
+/**
+ * Campaigns the character is part of; nothing while there are none
+ */
+const CampaignsCard = () => {
+  const { id } = useCharacter()
+  const campaigns = useIntentQuery(() => new ListCharacterCampaignsIntent(id), `character-campaigns-${id}`)
+  if (!campaigns.data || campaigns.data.length === 0) {
+    return null
+  }
+
+  return (
+    <Card.Root>
+      <Card.Body gap='3'>
+        <Heading size='md'>Campaigns</Heading>
+        {campaigns.data.map((campaign) => (
+          <HStack
+            key={campaign.id}
+            gap='2'
+            wrap='wrap'
+          >
+            <Link
+              asChild
+              colorPalette='brand'
+              wordBreak='break-word'
+            >
+              <RouterLink to={campaignRoute(campaign.id)}>{campaign.name}</RouterLink>
+            </Link>
+            <Badge colorPalette={statusPalette(campaign.status)}>{statusLabel(campaign.status)}</Badge>
+          </HStack>
+        ))}
       </Card.Body>
     </Card.Root>
   )

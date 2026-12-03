@@ -27,6 +27,17 @@ public static class EndpointConventions
   }
 
   /// <summary>
+  ///   Additionally document 403 (member without the right role) and 404 (unknown campaign or not a member) for endpoints addressing a campaign
+  /// </summary>
+  public static RouteGroupBuilder WithCampaignProblems(this RouteGroupBuilder group)
+  {
+    group.WithRuleProblems();
+    group.ProducesProblem(StatusCodes.Status403Forbidden);
+    group.ProducesProblem(StatusCodes.Status404NotFound);
+    return group;
+  }
+
+  /// <summary>
   ///   Require a bearer token and resolve its user (401 otherwise); character endpoints only see the characters of that user
   /// </summary>
   public static RouteGroupBuilder RequireUser(this RouteGroupBuilder group)

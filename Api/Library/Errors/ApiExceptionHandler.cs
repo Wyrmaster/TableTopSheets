@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using TableTopSheets.Api.Querying;
+using TableTopSheets.Engine.Campaigns;
 using TableTopSheets.Engine.Services;
 
 namespace TableTopSheets.Api.Errors;
 
 /// <summary>
-///   Turns rule violations into 422, unknown characters into 404 and invalid query parameters or bodies into 400 problem details
+///   Turns rule violations into 422, unknown characters and campaigns into 404, campaign actions of the wrong role into 403 and invalid query parameters or bodies into 400 problem details
 /// </summary>
 public sealed class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExceptionHandler
 {
@@ -21,6 +22,18 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problemDetails) :
         Status = StatusCodes.Status404NotFound,
         Title = "Character not found",
         Detail = notFound.Message,
+      },
+      CampaignNotFoundException missing => new ProblemDetails
+      {
+        Status = StatusCodes.Status404NotFound,
+        Title = "Not found",
+        Detail = missing.Message,
+      },
+      CampaignForbiddenException forbidden => new ProblemDetails
+      {
+        Status = StatusCodes.Status403Forbidden,
+        Title = "Not allowed",
+        Detail = forbidden.Message,
       },
       RuleViolationException violation => Problem(StatusCodes.Status422UnprocessableEntity, "The request breaks the rules", "rules", violation.Errors),
       BadHttpRequestException badRequest => new ProblemDetails

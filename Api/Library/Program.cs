@@ -1,11 +1,13 @@
 using System.Reflection;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using TableTopSheets.Api.Authentication;
 using TableTopSheets.Api.Configuration;
 using TableTopSheets.Api.Endpoints;
 using TableTopSheets.Api.Errors;
 using TableTopSheets.Api.Startup;
+using TableTopSheets.Engine.Campaigns;
 using TableTopSheets.Engine.Rules;
 using TableTopSheets.Engine.Services;
 using TableTopSheets.Persistence;
@@ -37,6 +39,20 @@ builder
   .Services
   .AddScoped<IRulesCatalogLoader, RulesCatalogLoader>()
   .AddScoped<ICharacterService, CharacterService>();
+
+// campaigns: the access service decides who may do what, the others start with it
+builder.Services.TryAddSingleton(TimeProvider.System);
+builder
+  .Services
+  .AddScoped<ICampaignAccess, CampaignAccessService>()
+  .AddScoped<ICampaignService, CampaignService>()
+  .AddScoped<IStoryService, StoryService>()
+  .AddScoped<INoteService, NoteService>()
+  .AddScoped<IPrivateNoteService, PrivateNoteService>()
+  .AddScoped<IInviteService, InviteService>()
+  .AddScoped<IMemberService, MemberService>()
+  .AddScoped<IHandoverService, HandoverService>()
+  .AddScoped<IAccountService, AccountService>();
 
 // Authentication:Provider switches between the database users and an OIDC identity provider
 builder.AddTableTopSheetsAuthentication();
@@ -103,6 +119,12 @@ app.MapLevelEndpoints();
 app.MapInventoryEndpoints();
 app.MapSpellEndpoints();
 app.MapCardEndpoints();
+app.MapCampaignEndpoints();
+app.MapStoryEndpoints();
+app.MapInviteEndpoints();
+app.MapMemberEndpoints();
+app.MapHandoverEndpoints();
+app.MapAccountEndpoints();
 
 if (hostsUi)
 {

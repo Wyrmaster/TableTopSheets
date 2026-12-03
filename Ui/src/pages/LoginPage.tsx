@@ -68,7 +68,7 @@ export const LoginPage = () => {
     // 2. keep the token and go back to the page that sent the user here
     setAccessToken(result.data.accessToken)
     const from = (location.state as { from?: string } | null)?.from
-    navigate(from && from !== '/login' ? from : '/characters', { replace: true })
+    navigate(from && from !== '/login' && from !== '/account' ? from : '/characters', { replace: true })
   }
 
   const fieldErrors = (name: string) => problem?.errors?.[name]?.join(' ')
