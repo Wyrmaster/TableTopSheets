@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using TableTopSheets.Persistence.Entity;
+using TableTopSheets.Persistence.Entity.Campaigns;
 using TableTopSheets.Persistence.Entity.Characters;
 using TableTopSheets.Persistence.Entity.Rules;
 using TableTopSheets.Persistence.Entity.Rules.Items;
@@ -92,6 +93,26 @@ public class TableTopSheetsContext: DbContext
   public DbSet<CharacterResourceUsage> CharacterResourceUsages => this.Set<CharacterResourceUsage>();
 
   public DbSet<CharacterPortrait> CharacterPortraits => this.Set<CharacterPortrait>();
+
+  #endregion
+
+  #region Campaigns
+
+  public DbSet<Campaign> Campaigns => this.Set<Campaign>();
+
+  public DbSet<CampaignMember> CampaignMembers => this.Set<CampaignMember>();
+
+  public DbSet<CampaignCharacter> CampaignCharacters => this.Set<CampaignCharacter>();
+
+  public DbSet<StoryEntry> StoryEntries => this.Set<StoryEntry>();
+
+  public DbSet<EntryNote> EntryNotes => this.Set<EntryNote>();
+
+  public DbSet<PrivateNote> PrivateNotes => this.Set<PrivateNote>();
+
+  public DbSet<CampaignInvite> CampaignInvites => this.Set<CampaignInvite>();
+
+  public DbSet<HandoverProposal> HandoverProposals => this.Set<HandoverProposal>();
 
   #endregion
 

@@ -8,6 +8,8 @@ import {
 import { GetCurrentUserIntent, useApi } from '@/api'
 import { Icon } from '@/components/Icon'
 import {
+  accountIcon,
+  campaignIcon,
   charactersIcon,
   diceIcon,
   eyeIcon,
@@ -150,6 +152,12 @@ const MainNavigation = () => {
       end: false,
     },
     {
+      to: '/campaigns',
+      label: 'Campaigns',
+      icon: campaignIcon,
+      end: false,
+    },
+    {
       to: '/spells',
       label: 'Spells',
       icon: spellsIcon,
@@ -219,30 +227,48 @@ const UserSection = () => {
         h='6'
         mx='1'
       />
-      <Avatar.Root
-        size='xs'
-        colorPalette='brand'
-        hideBelow='md'
+      <NavLink
+        to='/account'
+        title='Account'
+        aria-label='Account'
       >
-        <Avatar.Fallback name={name} />
-      </Avatar.Root>
-      <Box
-        lineHeight='short'
-        hideBelow='md'
-      >
-        <Text
-          fontWeight='semibold'
-          fontSize='sm'
-        >
-          {name}
-        </Text>
-        <Text
-          fontSize='2xs'
-          color='fg.muted'
-        >
-          Signed in
-        </Text>
-      </Box>
+        <HStack gap='2'>
+          {/* phones: the avatar and name are hidden, so an icon with a 44px tap target keeps the account reachable */}
+          <IconButton
+            as='span'
+            variant='ghost'
+            minW='11'
+            minH='11'
+            hideFrom='md'
+          >
+            <Icon path={accountIcon} />
+          </IconButton>
+          <Avatar.Root
+            size='xs'
+            colorPalette='brand'
+            hideBelow='md'
+          >
+            <Avatar.Fallback name={name} />
+          </Avatar.Root>
+          <Box
+            lineHeight='short'
+            hideBelow='md'
+          >
+            <Text
+              fontWeight='semibold'
+              fontSize='sm'
+            >
+              {name}
+            </Text>
+            <Text
+              fontSize='2xs'
+              color='fg.muted'
+            >
+              Account
+            </Text>
+          </Box>
+        </HStack>
+      </NavLink>
       <Button
         size='sm'
         variant='ghost'

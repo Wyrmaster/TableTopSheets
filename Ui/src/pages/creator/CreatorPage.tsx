@@ -20,6 +20,7 @@ import { type ReactNode, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import {
   AbilityKeys,
+  AttachCharacterIntent,
   type CharacterStateDto,
   CreateCharacterIntent,
   DeleteCharacterIntent,
@@ -39,6 +40,7 @@ import { ChoiceList } from '@/components/choices/ChoiceList'
 import { SkillProficiencies } from '@/components/SkillProficiencies'
 import { Icon } from '@/components/Icon'
 import { statsIcon } from '@/components/icons'
+import { toaster } from '@/components/ui/toaster'
 import { equipmentComplete } from '@/components/startingEquipment/startingEquipment'
 import { StartingEquipmentCard } from '@/components/startingEquipment/StartingEquipmentCard'
 import { StartingEquipmentPicker } from '@/components/startingEquipment/StartingEquipmentPicker'
@@ -46,6 +48,7 @@ import { useRuleStartingEquipment } from '@/components/startingEquipment/useRule
 import { useApiAction } from '@/hooks/useApiAction'
 import { useIntentQuery } from '@/hooks/useIntentQuery'
 import { toBase64 } from '@/pages/character/portrait'
+import { campaignRoute } from '@/pages/campaigns/campaigns'
 import {
   type AbilityMethod,
   completeScores,
@@ -85,6 +88,8 @@ export const CreatorPage = () => {
   const [searchParams] = useSearchParams()
   // the character started over from the level up page; replaced by the first save
   const replaces = id ? null : searchParams.get('replaces')
+  // the campaign the new character joins when the creator finishes (opened from an invite)
+  const campaign = searchParams.get('campaign')
   const replaced = useIntentQuery(() => (replaces ? new GetCharacterIntent(replaces) : null), replaces ?? '')
   const navigate = useNavigate()
   const { run, busy } = useApiAction()
@@ -162,7 +167,9 @@ export const CreatorPage = () => {
     }
 
     setSavedOrigin(origin)
-    navigate(`/characters/new/${result.data.id}`, { replace: true })
+    navigate(`/characters/new/${result.data.id}${campaign ? `?campaign=${encodeURIComponent(campaign)}` : ''}`, {
+      replace: true,
+    })
     draft.setData(result.data)
     setStep(ChoicesStep)
     await takeClass(result.data.id)
@@ -246,7 +253,28 @@ export const CreatorPage = () => {
       appearance: details.appearance || null,
       backstory: details.backstory || null,
     }), { success: 'Character saved' })
-    if (result.ok) {
+    if (!result.ok) {
+      return
+    }
+
+    if (campaign) {
+      const attached = await run(
+        new AttachCharacterIntent(campaign, state.id),
+        { success: 'Character joined the campaign' },
+      )
+      if (attached.ok) {
+        navigate(campaignRoute(campaign))
+      }
+      else {
+        toaster.create({
+          type: 'warning',
+          title: 'The character is not in the campaign yet',
+          description: 'Add it from the Players tab of the campaign.',
+        })
+        navigate(`/characters/${state.id}`)
+      }
+    }
+    else {
       navigate(`/characters/${state.id}`)
     }
   }

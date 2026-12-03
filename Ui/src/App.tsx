@@ -1,6 +1,10 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { AppShell, type RouteHandle } from '@/app/AppShell'
 import { RequireAuth } from '@/app/RequireAuth'
+import { AccountPage } from '@/pages/account/AccountPage'
+import { CampaignPage } from '@/pages/campaigns/CampaignPage'
+import { CampaignsPage } from '@/pages/campaigns/CampaignsPage'
+import { InvitePage } from '@/pages/campaigns/InvitePage'
 import { CharacterLayout } from '@/pages/character/CharacterLayout'
 import { LevelUpPage } from '@/pages/character/LevelUpPage'
 import { SheetPage } from '@/pages/character/SheetPage'
@@ -39,6 +43,22 @@ const router = createBrowserRouter([
           {
             path: '/characters/new/:id?',
             element: <CreatorPage />,
+          },
+          {
+            path: '/campaigns',
+            element: <CampaignsPage />,
+          },
+          {
+            path: '/campaigns/:id/:tab?',
+            element: <CampaignPage />,
+          },
+          {
+            path: '/invite/:token',
+            element: <InvitePage />,
+          },
+          {
+            path: '/account',
+            element: <AccountPage />,
           },
           {
             path: '/spells',

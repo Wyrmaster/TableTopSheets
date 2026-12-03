@@ -17,6 +17,242 @@ namespace TableTopSheets.Persistence.Sqlite.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.10");
 
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.Campaign", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("DmUserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DmUserId");
+
+                    b.ToTable("Campaigns");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignCharacter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CharacterId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId");
+
+                    b.HasIndex("CampaignId", "CharacterId")
+                        .IsUnique();
+
+                    b.ToTable("CampaignCharacters");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignInvite", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("UsedById")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.ToTable("CampaignInvites");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("CampaignId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("CampaignMembers");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.EntryNote", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StoryEntryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("StoryEntryId");
+
+                    b.ToTable("EntryNotes");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.HandoverProposal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ToUserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId")
+                        .IsUnique();
+
+                    b.HasIndex("ToUserId");
+
+                    b.ToTable("HandoverProposals");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.PrivateNote", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("CampaignId", "AuthorId");
+
+                    b.ToTable("PrivateNotes");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.StoryEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("DmOnly")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId");
+
+                    b.ToTable("StoryEntries");
+                });
+
             modelBuilder.Entity("TableTopSheets.Persistence.Entity.Characters.Character", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1356,6 +1592,134 @@ namespace TableTopSheets.Persistence.Sqlite.Migrations
                     b.HasDiscriminator().HasValue("Weapon");
                 });
 
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.Campaign", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Users.User", "Dm")
+                        .WithMany()
+                        .HasForeignKey("DmUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Dm");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignCharacter", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithMany("Characters")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TableTopSheets.Persistence.Entity.Characters.Character", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campaign");
+
+                    b.Navigation("Character");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignInvite", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithMany("Invites")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campaign");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.CampaignMember", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithMany("Members")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TableTopSheets.Persistence.Entity.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campaign");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.EntryNote", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.StoryEntry", "StoryEntry")
+                        .WithMany("Notes")
+                        .HasForeignKey("StoryEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("StoryEntry");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.HandoverProposal", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithOne("Proposal")
+                        .HasForeignKey("TableTopSheets.Persistence.Entity.Campaigns.HandoverProposal", "CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TableTopSheets.Persistence.Entity.Users.User", "ToUser")
+                        .WithMany()
+                        .HasForeignKey("ToUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campaign");
+
+                    b.Navigation("ToUser");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.PrivateNote", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithMany("PrivateNotes")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Campaign");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.StoryEntry", b =>
+                {
+                    b.HasOne("TableTopSheets.Persistence.Entity.Campaigns.Campaign", "Campaign")
+                        .WithMany("Entries")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Campaign");
+                });
+
             modelBuilder.Entity("TableTopSheets.Persistence.Entity.Characters.Character", b =>
                 {
                     b.HasOne("TableTopSheets.Persistence.Entity.Rules.Background", "Background")
@@ -1839,6 +2203,26 @@ namespace TableTopSheets.Persistence.Sqlite.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Mastery");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.Campaign", b =>
+                {
+                    b.Navigation("Characters");
+
+                    b.Navigation("Entries");
+
+                    b.Navigation("Invites");
+
+                    b.Navigation("Members");
+
+                    b.Navigation("PrivateNotes");
+
+                    b.Navigation("Proposal");
+                });
+
+            modelBuilder.Entity("TableTopSheets.Persistence.Entity.Campaigns.StoryEntry", b =>
+                {
+                    b.Navigation("Notes");
                 });
 
             modelBuilder.Entity("TableTopSheets.Persistence.Entity.Characters.Character", b =>
